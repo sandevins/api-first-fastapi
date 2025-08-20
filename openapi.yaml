@@ -1,0 +1,34 @@
+openapi: 3.0.2
+info:
+  title: Rust API-first!
+  version: "1.0"
+servers:
+- url: https://localhost:8080
+paths:
+  /test:
+    get:
+      responses:
+        "200":
+          description: OK
+  /version:
+    get:
+      description: Return a JSON object with the service version
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/VersionResponse'
+          description: The version is returned correctly
+      summary: Retrieve service version
+components:
+  schemas:
+    VersionResponse:
+      example:
+        version: version
+      properties:
+        version:
+          title: version
+          type: string
+      title: VersionResponse
+      type: object
