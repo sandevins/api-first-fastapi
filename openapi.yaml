@@ -21,6 +21,28 @@ paths:
                 $ref: '#/components/schemas/VersionResponse'
           description: The version is returned correctly
       summary: Retrieve service version
+  /operations/sum:
+    post:
+      description: Adds the two numbers given in request body
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SumOperationRequest'
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SumOperationResponse'
+          description: The sum of the two numbers is returned
+        "400":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorInfo'
+          description: The request parameters are invalid
+      summary: Adds two numbers
 components:
   schemas:
     VersionResponse:
@@ -31,4 +53,44 @@ components:
           title: version
           type: string
       title: VersionResponse
+      type: object
+    SumOperationRequest:
+      example:
+        num1: 0.8008282
+        num2: 6.0274563
+      properties:
+        num1:
+          format: float
+          title: num1
+          type: number
+        num2:
+          format: float
+          title: num2
+          type: number
+      title: SumOperationRequest
+      type: object
+    SumOperationResponse:
+      example:
+        result: 0.8008282
+      properties:
+        result:
+          format: float
+          title: result
+          type: number
+      title: SumOperationResponse
+      type: object
+    ErrorInfo:
+      example:
+        code: 6
+        message: message
+      properties:
+        code:
+          description: HTTP Code
+          title: code
+          type: integer
+        message:
+          description: A short description of the error
+          title: message
+          type: string
+      title: ErrorInfo
       type: object

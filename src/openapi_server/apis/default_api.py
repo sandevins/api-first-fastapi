@@ -23,7 +23,10 @@ from fastapi import (  # noqa: F401
 )
 
 from openapi_server.models.extra_models import TokenModel  # noqa: F401
-from typing import Any
+from typing import Any, Optional
+from openapi_server.models.error_info import ErrorInfo
+from openapi_server.models.sum_operation_request import SumOperationRequest
+from openapi_server.models.sum_operation_response import SumOperationResponse
 from openapi_server.models.version_response import VersionResponse
 
 
@@ -32,6 +35,25 @@ router = APIRouter()
 ns_pkg = openapi_server.impl
 for _, name, _ in pkgutil.iter_modules(ns_pkg.__path__, ns_pkg.__name__ + "."):
     importlib.import_module(name)
+
+
+@router.post(
+    "/operations/sum",
+    responses={
+        200: {"model": SumOperationResponse, "description": "The sum of the two numbers is returned"},
+        400: {"model": ErrorInfo, "description": "The request parameters are invalid"},
+    },
+    tags=["default"],
+    summary="Adds two numbers",
+    response_model_by_alias=True,
+)
+async def operations_sum_post(
+    sum_operation_request: Optional[SumOperationRequest] = Body(None, description=""),
+) -> SumOperationResponse:
+    """Adds the two numbers given in request body"""
+    if not BaseApi.subclasses:
+        raise HTTPException(status_code=500, detail="Not implemented")
+    return await BaseApi.subclasses[0]().operations_sum_post(sum_operation_request)
 
 
 @router.get(
